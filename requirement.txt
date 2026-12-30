@@ -3,5 +3,5 @@ streamlit
 tensorflow
 numpy
 pillow
-PyPDF2
+pyPDF
 scikit-learn
