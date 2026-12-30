@@ -1,6 +1,6 @@
 
 import streamlit as st
-import PyPDF2
+from pypdf import PdfReader
 import re
 
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -57,15 +57,11 @@ SKILLS = [
 # ---------------- PDF TEXT EXTRACTION ----------------
 
 def extract_text_from_pdf(pdf_file):
-
     text = ""
-
-    reader = PyPDF2.PdfReader(pdf_file)
+    reader = PdfReader(pdf_file)
 
     for page in reader.pages:
-
         page_text = page.extract_text()
-
         if page_text:
             text += page_text + "\n"
 
